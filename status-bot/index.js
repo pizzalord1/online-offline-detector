@@ -9,6 +9,7 @@ const {
   ActivityType,
   AttachmentBuilder,
   Client,
+  EmbedBuilder,
   FileUploadBuilder,
   GatewayIntentBits,
   LabelBuilder,
@@ -57,6 +58,11 @@ const slashCommands = [
   new SlashCommandBuilder()
     .setName('meow')
     .setDescription('Make the bot meow')
+    .setIntegrationTypes(0, 1)
+    .setContexts(0, 1, 2),
+  new SlashCommandBuilder()
+    .setName('info')
+    .setDescription('Learn more about this bot')
     .setIntegrationTypes(0, 1)
     .setContexts(0, 1, 2),
   new SlashCommandBuilder()
@@ -480,6 +486,21 @@ client.on('interactionCreate', async interaction => {
 
     if (interaction.commandName === 'meow') {
       await interaction.reply('Meow!');
+      return;
+    }
+
+    if (interaction.commandName === 'info') {
+      await interaction.reply({
+        embeds: [
+          new EmbedBuilder()
+            .setColor(0x5865f2)
+            .setTitle('About this bot')
+            .setDescription(
+              "this bot tracks a configured user's online status. it also has `/mrbeast`, `/meow`, and `/image overlay` commands.\n\n" +
+                '[view the bot source code on github](https://github.com/pizzalord1/online-offline-detector)'
+            ),
+        ],
+      });
       return;
     }
 
