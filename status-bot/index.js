@@ -74,12 +74,6 @@ const slashCommands = [
       subcommand
         .setName('overlay')
         .setDescription('Create an image overlay for a member')
-        .addUserOption(option =>
-          option
-            .setName('member')
-            .setDescription('Member whose avatar to use; defaults to you')
-            .setRequired(false)
-        )
         .addStringOption(option =>
           option
             .setName('overlay')
@@ -89,6 +83,12 @@ const slashCommands = [
               ...PRIDE_FLAGS.map(({ name, value }) => ({ name, value })),
               { name: 'Choose your own overlay', value: CUSTOM_OVERLAY }
             )
+        )
+        .addUserOption(option =>
+          option
+            .setName('member')
+            .setDescription('Member whose avatar to use; defaults to you')
+            .setRequired(false)
         )
         .addAttachmentOption(option =>
           option
